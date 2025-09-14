@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سور القرآن والعقيدة للأطفال</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      direction: rtl;
+      font-family: "Amiri Quran", serif;
+      background: url("https://c.top4top.io/p_3544rlj1j0.jpg") center/cover fixed no-repeat;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.3);
+      z-index: 0;
+    }
+
+    /* ===== الشريط العلوي ===== */
+    #topBar {
+      z-index: 2;
+      background: rgba(255,255,255,0.7);
+      color: #000;
+      font-size: 26px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+      cursor: pointer;
+      margin-bottom: 20px;
+      text-align: center;
+      backdrop-filter: blur(4px);
+      font-weight: bold;
+      width: 90%;
+      max-width: 800px;
+    }
+    #topBar:hover { background: rgba(255,255,255,0.85); }
+
+    .buttons-container {
+      display: flex;
+      flex-wrap: wrap;
+      max-width: 900px;
+      width: 100%;
+      justify-content: space-between;
+      gap: 20px;
+      z-index: 1;
+      position: relative;
+    }
+    .column {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      width: 48%;
+    }
+    .btn {
+      background: rgba(255,255,255,0.2);
+      color: #000;
+      padding: 20px 40px;
+      border: 2px solid #fff;
+      border-radius: 20px;
+      font-size: 24px;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+    .btn:hover { background: rgba(255,255,255,0.3); }
+
+    /* النوافذ */
+    .overlay, .aqeeda-screen, .qa-popup, .dedication-popup {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+    .overlay.show, .aqeeda-screen.show, .qa-popup.show, .dedication-popup.show {
+      display: flex;
+    }
+
+    .quran-box, .question-box, .dedication-box {
+      background: #fff;
+      color: #000;
+      border-radius: 20px;
+      padding: 30px 20px;
+      max-width: 900px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      text-align: center;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+      font-size: 24px;
+      line-height: 1.8;
+    }
+    .quran { font-size: 44px; line-height: 2.2; }
+    .close-btn {
+      margin-top: 20px;
+      background: #fff;
+      color: #000;
+      border: none;
+      border-radius: 12px;
+      padding: 16px 32px;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .close-btn:hover { background: #f0f0f0; }
+
+    audio { margin-top: 20px; width: 100%; }
+
+    /* شاشة العقيدة */
+    .aqeeda-box {
+      background: rgba(255,255,255,0.2);
+      border: 2px solid #fff;
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .aqeeda-btn {
+      background: rgba(255,255,255,0.2);
+      color: #000;
+      padding: 16px 32px;
+      border: 2px solid #fff;
+      border-radius: 20px;
+      font-size: 22px;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+    }
+    .aqeeda-btn:hover { background: rgba(255,255,255,0.3); }
+
+    .question { font-size: 36px; margin-bottom: 20px; }
+    .answer { font-size: 28px; color: #333; }
+
+    @media (max-width: 600px) {
+      .quran { font-size: 30px; }
+      .column { width: 100%; }
+      .btn { font-size: 20px; padding: 16px 32px; }
+      .aqeeda-btn { font-size: 18px; }
+      .question { font-size: 28px; }
+      .answer { font-size: 22px; }
+      #topBar { font-size: 20px; padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شريط الإهداء العلوي -->
+  <div id="topBar">ᯓوِقف لّأبٰڼي ألّحأࢪث  ألّمٍجدوِبٰᯓ</div>
+
+  <!-- أزرار السور وزر العقيدة -->
+  <div class="buttons-container">
+    <div class="column">
+      <button class="btn" data-sura="fatiha">سورة الفاتحة</button>
+      <button class="btn" data-sura="nas">سورة الناس</button>
+    </div>
+    <div class="column">
+      <button class="btn" data-sura="ikhlas">سورة الإخلاص</button>
+      <button class="btn" data-sura="falak">سورة الفلق</button>
+      <button id="aqeedaBtn" class="btn">العقيدة للأطفال</button>
+    </div>
+  </div>
+
+  <!-- نافذة السور -->
+  <div id="overlay" class="overlay">
+    <div class="quran-box">
+      <div id="suraText" class="quran"></div>
+      <!-- 🔹 أزلنا autoplay -->
+      <audio id="suraAudio" controls></audio>
+      <button class="close-btn" id="close">رجوع</button>
+    </div>
+  </div>
+
+  <!-- شاشة العقيدة -->
+  <div id="aqeedaScreen" class="aqeeda-screen">
+    <div class="aqeeda-box">
+      <button class="aqeeda-btn" data-q="من ربك؟" data-a="ربي الله">من ربك</button>
+      <button class="aqeeda-btn" data-q="من نبيك؟" data-a="نبيي محمد ﷺ" data-sound="https://b.top4top.io/m_3544l3qt11.mp3">من نبيك</button>
+      <button class="aqeeda-btn" data-q="ما دينك؟" data-a="ديني الإسلام" data-sound="https://a.top4top.io/m_35448y1030.mp3">ما دينك</button>
+      <button class="aqeeda-btn" data-q="أين الله؟" data-a="الله في السماء" data-sound="https://c.top4top.io/m_3544n8cgv2.mp3">أين الله</button>
+      <button class="close-btn" id="closeAqeeda">رجوع</button>
+    </div>
+  </div>
+
+  <!-- نافذة السؤال والجواب -->
+  <div id="qaPopup" class="qa-popup">
+    <div class="question-box">
+      <div id="question" class="question"></div>
+      <div id="answer" class="answer"></div>
+      <button id="closeQA" class="close-btn">رجوع</button>
+    </div>
+  </div>
+
+  <!-- نافذة الإهداء -->
+  <div id="dedicationPopup" class="dedication-popup">
+    <div class="dedication-box">
+      نسأل الله أن يكتب الأجر والثواب لمساعدة الصبيان من السن الثالثة على تعلم قصار السور والعقيدة الصحيحة.
+      <button class="close-btn" id="closeDedication">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    const overlay = document.getElementById('overlay');
+    const suraText = document.getElementById('suraText');
+    const suraAudio = document.getElementById('suraAudio');
+    const closeBtn = document.getElementById('close');
+
+    const aqeedaBtn = document.getElementById('aqeedaBtn');
+    const aqeedaScreen = document.getElementById('aqeedaScreen');
+    const closeAqeeda = document.getElementById('closeAqeeda');
+
+    const qaPopup = document.getElementById('qaPopup');
+    const questionEl = document.getElementById('question');
+    const answerEl = document.getElementById('answer');
+    const closeQA = document.getElementById('closeQA');
+
+    const topBar = document.getElementById('topBar');
+    const dedicationPopup = document.getElementById('dedicationPopup');
+    const closeDedication = document.getElementById('closeDedication');
+
+    const suras = {
+      fatiha: {
+        text: `﴿بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ﴾<br>
+               ﴿ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ﴾<br>
+               ﴿ٱلرَّحْمَٰنِ ٱلرَّحِيمِ﴾<br>
+               ﴿مَٰلِكِ يَوْمِ ٱلدِّينِ﴾<br>
+               ﴿إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ﴾<br>
+               ﴿ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ﴾<br>
+               ﴿صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّالِّينَ﴾`,
+        audio: "https://g.top4top.io/m_3544fmco60.mp3"
+      },
+      ikhlas: {
+        text: `﴿قُلْ هُوَ ٱللَّهُ أَحَدٌ﴾<br>
+               ﴿ٱللَّهُ ٱلصَّمَدُ﴾<br>
+               ﴿لَمْ يَلِدْ وَلَمْ يُولَدْ﴾<br>
+               ﴿وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌ﴾`,
+        audio: "https://c.top4top.io/m_35445uw672.mp3"
+      },
+      nas: {
+        text: `﴿قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ﴾<br>
+               ﴿مَلِكِ ٱلنَّاسِ﴾<br>
+               ﴿إِلَٰهِ ٱلنَّاسِ﴾<br>
+               ﴿مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ﴾<br>
+               ﴿ٱلَّذِي يُوَسْوِسُ فِي صُدُورِ ٱلنَّاسِ﴾<br>
+               ﴿مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ﴾`,
+        audio: "https://a.top4top.io/m_3544fsj7e0.mp3"
+      },
+      falak: {
+        text: `﴿قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ﴾<br>
+               ﴿مِن شَرِّ مَا خَلَقَ﴾<br>
+               ﴿وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ﴾<br>
+               ﴿وَمِن شَرِّ ٱلنَّفَّاثَاتِ فِي ٱلْعُقَدِ﴾<br>
+               ﴿وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾`,
+        audio: "https://b.top4top.io/m_3544vqc8x1.mp3"
+      }
+    };
+
+    // عرض السورة فقط، الصوت يشتغل يدوي
+    document.querySelectorAll('.btn[data-sura]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const s = btn.dataset.sura;
+        suraText.innerHTML = suras[s].text;
+        suraAudio.src = suras[s].audio;
+        overlay.classList.add('show');
+      });
+    });
+
+    function closeOverlay() {
+      overlay.classList.remove('show');
+      suraAudio.pause();
+      suraAudio.currentTime = 0;
+    }
+    closeBtn.addEventListener('click', closeOverlay);
+    overlay.addEventListener('click', e => { if (e.target === overlay) closeOverlay(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeOverlay(); });
+
+    // زر العقيدة
+    aqeedaBtn.addEventListener('click', () => {
+      const intro = new Audio("https://k.top4top.io/m_35447su1v0.mp3");
+      intro.play();
+      intro.onended = () => aqeedaScreen.classList.add('show');
+    });
+    closeAqeeda.addEventListener('click', () => aqeedaScreen.classList.remove('show'));
+
+    // الأسئلة
+    let currentAudio = null;
+    document.querySelectorAll('.aqeeda-btn[data-q]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        questionEl.textContent = btn.dataset.q;
+        answerEl.textContent = btn.dataset.a;
+        qaPopup.classList.add('show');
+        const sound = btn.dataset.sound || "https://l.top4top.io/m_3544syhx30.mp3";
+        currentAudio = new Audio(sound);
+        currentAudio.play();
+      });
+    });
+
+    function closeQAPopup() {
+      qaPopup.classList.remove('show');
+      if (currentAudio) { currentAudio.pause(); currentAudio.currentTime = 0; }
+    }
+    closeQA.addEventListener('click', closeQAPopup);
+    qaPopup.addEventListener('click', e => { if (e.target === qaPopup) closeQAPopup(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && qaPopup.classList.contains('show')) closeQAPopup(); });
+
+    // نافذة الإهداء
+    topBar.addEventListener('click', () => dedicationPopup.classList.add('show'));
+    closeDedication.addEventListener('click', () => dedicationPopup.classList.remove('show'));
+    dedicationPopup.addEventListener('click', e => { if (e.target === dedicationPopup) dedicationPopup.classList.remove('show'); });
+  </script>
+</body>
+</html>
